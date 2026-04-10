@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<table class="table">
+    <thead>
+    <tr>
+        <th>Tên</th>
+        <th>Giá</th>
+        <th>Số lượng</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+        <td>Phở</td>
+        <td>45000</td>
+        <td>2</td>
+    </tr>
+    <tr th:each="item : ${items}">
+        <td th:text="${item.name}">Phở</td>
+        <td th:text="${item.price}">45000</td>
+        <td th:text="${item.quantity}">2</td>
+    </tr>
+    </tbody>
+    <form th:action="@{/bai5/order}" method="post">
+        <button>Đặt món</button>
+    </form>
+
+</table>
+</body>
+</html>

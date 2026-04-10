@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    <section>
+        <h2>Danh sách món ăn</h2>
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Tên món</th>
+                    <th>Gía</th>
+                </tr>
+                <tr th:each="dish : ${dishes}">
+                    <td th:text="${dish.id}"></td>
+                    <td th:text="${dish.name}"></td>
+                    <td th:text="${dish.price}"></td>
+                </tr>
+            </thead>
+        </table>
+    </section>
+</body>
+</html>

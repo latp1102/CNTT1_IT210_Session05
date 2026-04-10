@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    <h1>Danh sách món</h1>
+    <div th:unless="${#lists.isEmpty(dishes)}">
+        <p>Đang cập nhật thực đơn</p>
+    </div>
+    <table border="1" th:unless="${#lists.isEmpty(dishes)}">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Tên món</th>
+                <th>Giá</th>
+                <th>Trạng thái</th>
+            </tr>
+            <tr th:each="dish : ${dishes}">
+                <td th:text="${dish.id}"></td>
+                <td th:text="${dish.name}"></td>
+                <td th:text="${dish.price}"></td>
+                <td>
+                    <span th:if="${dish.isAvailable}">Còn</span>
+                    <span th:if="${!dish.isAvailable}">Hết</span>
+                </td>
+            </tr>
+        </thead>
+    </table>
+</body>
+</html>

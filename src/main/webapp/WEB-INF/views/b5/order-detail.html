@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Chi tiết đơn hàng</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .order-info { background: #f5f5f5; padding: 15px; margin-bottom: 20px; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .total { font-weight: bold; text-align: right; }
+    </style>
+</head>
+<body>
+    <h1>Chi tiết đơn hàng</h1>
+    
+    <div class="order-info">
+        <p><strong>Mã đơn hàng:</strong> <span th:text="${order.id}">12345</span></p>
+        <p><strong>Tổng tiền:</strong> <span th:text="${#numbers.formatDecimal(order.totalAmount, 0, 0)}">130,000</span> VNĐ</p>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Tên món</th>
+                <th>Đơn giá</th>
+                <th>Số lượng</th>
+                <th>Thành tiền</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="item : ${order.items}">
+                <td th:text="${item.name}">Phở</td>
+                <td th:text="${#numbers.formatDecimal(item.price, 0, 0)}">45,000</td>
+                <td th:text="${item.quantity}">2</td>
+                <td th:text="${#numbers.formatDecimal(item.subtotal, 0, 0)}">90,000</td>
+            </tr>
+            <!-- Mock data for designer preview -->
+            <tr>
+                <td>Bún</td>
+                <td>40,000</td>
+                <td>1</td>
+                <td>40,000</td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="3" class="total">Tổng cộng:</td>
+                <td class="total" th:text="${#numbers.formatDecimal(order.totalAmount, 0, 0)}">130,000</td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <div style="margin-top: 20px;">
+        <a th:href="@{/bai5/order}">← Quay lại đặt món</a>
+    </div>
+</body>
+</html>
